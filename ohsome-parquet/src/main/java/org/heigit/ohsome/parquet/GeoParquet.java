@@ -25,7 +25,7 @@ public class GeoParquet<T> {
                          { "name": "World Geodetic System 1984 (G1674)",   "id": { "authority": "EPSG", "code": 1155 }},
                          { "name": "World Geodetic System 1984 (G1762)",   "id": { "authority": "EPSG", "code": 1156 }},
                          { "name": "World Geodetic System 1984 (G2139)",   "id": { "authority": "EPSG", "code": 1309 }},
-                         { "name": "World Geodetic System 1984 (G2296)",   "id": { "authority": "EPSG", "code": 1383 }},
+                         { "name": "World Geodetic System 1984 (G2296)",   "id": { "authority": "EPSG", "code": 1383 }}
                        ],
                        "ellipsoid": { "name": "WGS 84", "semi_major_axis": 6378137, "inverse_flattening": 298.257223563 },
                        "accuracy": "2.0",
@@ -35,13 +35,13 @@ public class GeoParquet<T> {
                        "subtype": "ellipsoidal",
                        "axis": [
                          { "name": "Geodetic latitude", "abbreviation": "Lat", "direction": "north", "unit": "degree" },
-                         { "name": "Geodetic longitude", "abbreviation": "Lon", "direction": "east", "unit": "degree" },
+                         { "name": "Geodetic longitude", "abbreviation": "Lon", "direction": "east", "unit": "degree" }
                        ]
                      },
                      "scope": "Horizontal component of 3D system.",
                      "area": "World.",
                      "bbox": { "south_latitude": -90, "west_longitude": -180, "north_latitude": 90, "east_longitude": 180 },
-                     "id": {"authority": "EPSG", "code": 4326},
+                     "id": {"authority": "EPSG", "code": 4326}
                    }""";
 
     public static class GeoParquetBuilder<T> {
@@ -110,6 +110,7 @@ public class GeoParquet<T> {
         }
 
         public String print(Envelope bbox) {
+            var bboxStr = "[%s, %s, %s, %s]".formatted(bbox.getMinX(), bbox.getMinY(), bbox.getMaxX(), bbox.getMaxY());
             return """
                     "%s": {
                           "encoding": "%s",
@@ -120,7 +121,7 @@ public class GeoParquet<T> {
                     name,
                     encoding.schema(),
                     CRS_EPSG_4326,
-                    "[%s, %s, %s, %s]".formatted(bbox.getMinX(), bbox.getMinY(), bbox.getMaxX(), bbox.getMaxY()),
+                    bboxStr,
                     covering == null ? "" : ", \"covering\": { %s }".formatted(coveringString()),
                     geometryTypeString());
         }
@@ -149,7 +150,7 @@ public class GeoParquet<T> {
         return """
                 {
                   "version": "1.1.0",
-                  "primary_colum": "%s",
+                  "primary_column": "%s",
                   "columns": {
                     %s
                   }

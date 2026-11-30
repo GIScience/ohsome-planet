@@ -58,7 +58,7 @@ public class ContribUtil {
         if (bbox == null) {
             return new Envelope();
         }
-        return new Envelope(bbox.getXmin(), bbox.getYmin(), bbox.getXmax(), bbox.getYmax());
+        return new Envelope(bbox.getXmin(), bbox.getXmax(), bbox.getYmin(), bbox.getYmax());
     }
 
     private static Envelope centroidEnv(Contrib record) {
