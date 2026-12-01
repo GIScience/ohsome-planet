@@ -149,7 +149,7 @@ public class GeoParquet<T> {
     public String schema(Map<String, Envelope> columnBBox) {
         return """
                 {
-                  "version": "1.1.0",
+                  "version": "2.0.0",
                   "primary_column": "%s",
                   "columns": {
                     %s
